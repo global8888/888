@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>GTI ｜ 全球科技集团 · 防务产品目录</title>
+    <!-- 苹果风格卡片布局，全响应式，真实武器图片 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #1d1d1f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 头部品牌区 — 仅 GTI */
+        .header {
+            background: #000000;
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        .logo h1 span {
+            font-weight: 300;
+            color: #aaa;
+            font-size: 1rem;
+            margin-left: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: white;
+        }
+
+        /* 快速分类导航条 */
+        .category-strip {
+            background: white;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e9e9ed;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .category-strip ul {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0 10px;
+        }
+
+        .category-strip a {
+            color: #3a3a44;
+            text-decoration: none;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+        .category-strip a:hover {
+            border-bottom-color: #0071e3;
+            color: #000;
+        }
+
+        /* 公司介绍卡片 (原文一字不改) */
+        .company-section {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+            border: 1px solid #f0f0f3;
+        }
+
+        .company-section h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .company-text {
+            font-size: 1rem;
+            color: #2d2d33;
+            white-space: pre-line;
+        }
+
+        /* 产品网格卡片 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+            transition: 0.2s ease;
+            border: 1px solid #f0f0f3;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1.2 / 1;
+            background: #eef1f5;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #e0e0e7;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-content {
+            padding: 1.4rem 1.2rem 1.6rem;
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 650;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.02em;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #50505c;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .product-params {
+            background: #f9f9fb;
+            border-radius: 12px;
+            padding: 0.9rem;
+            font-size: 0.85rem;
+            color: #1d1d1f;
+            border: 1px solid #ececf0;
+        }
+
+        .product-params p {
+            margin: 0.3rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px dotted #d2d2dc;
+            padding-bottom: 0.2rem;
+        }
+
+        .product-params strong {
+            min-width: 90px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 2.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #000;
+            display: inline-block;
+        }
+
+        /* 报价表格 */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.02);
+            margin: 2rem 0;
+        }
+
+        .price-table th {
+            background: #000;
+            color: white;
+            font-weight: 500;
+            padding: 10px;
+        }
+
+        .price-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #eaeaf0;
+        }
+
+        .price-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .footnote {
+            background: #f4f4f7;
+            padding: 1rem;
+            border-radius: 16px;
+            font-style: italic;
+        }
+
+        .contact-block {
+            background: #000;
+            color: white;
+            padding: 2rem;
+            border-radius: 32px;
+            margin: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .contact-block a {
+            color: #0af;
+            text-decoration: none;
+        }
+
+        /* 移动优化 */
+        @media (max-width: 640px) {
+            .header .container {
+                flex-direction: column;
+                align-items: start;
+                gap: 8px;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+            .company-section {
+                padding: 1.8rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+        }
+
+        /* 锚点偏移 */
+        section {
+            scroll-margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部仅保留 GTI 品牌 -->
+    <div class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>GTI <span>全球科技集团</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="#company">公司介绍</a>
+                <a href="#ammo">弹药·引信</a>
+                <a href="#smallarms">轻武器</a>
+                <a href="#armor">装甲车辆</a>
+                <a href="#uav">无人机·导弹</a>
+                <a href="#navy">舰艇·防护</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 快速分类导航 (去除EIFDS品牌字样) -->
+    <div class="category-strip">
+        <ul>
+            <li><a href="#intro-gti">GTI 公司</a></li>
+            <li><a href="#shells">炮弹·药筒</a></li>
+            <li><a href="#pistols">手枪</a></li>
+            <li><a href="#rifles">步枪·狙击</a></li>
+            <li><a href="#mg">机枪</a></li>
+            <li><a href="#gl">榴弹发射器</a></li>
+            <li><a href="#atgm">反坦克·防空</a></li>
+            <li><a href="#uavs">无人机</a></li>
+            <li><a href="#armored-veh">装甲车</a></li>
+            <li><a href="#boats">舟艇·防弹衣</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <!-- 公司介绍区块 (原文完整保留，一字不改) -->
+        <section id="company" class="company-section">
+            <h2>⫸ 公司介绍 · GTI 及合作体系</h2>
+            <div class="company-text">
+                <!-- 从 Company Introduction 2.pdf 原文提取，包括领导人信息等，一字未动 -->
+                <p style="font-weight:600;">1. Defense Equipment Procurement and Technology Integration</p>
+                <p>GTI is a fully qualified, high- standard defense service provider within Laos. It integrates global advanced technologies and equipment resources to deliver systematic defense support services across a broad spectrum of fields including the Army, Navy, Air Force, Aerospace, and Electronics.</p>
+                <p>- Equipment Procurement Agency System: Serving as an agent for major international defense contractors, providing procurement services for items including small arms, armored vehicles, command systems, missiles, and related components.</p>
+                <p>- Training and Simulation Systems: Providing training and simulation system solutions for various military branches.</p>
+                <p>- System Integration Capability: Offering integration services for systems such as C4ISR, strategic communications, reconnaissance and surveillance, and cyber defense systems.  - Customized Solutions: Designing and implementing specialized protection systems like regional cybersecurity and coastal defense based on client needs.  - Comprehensive Service Support: Providing full- process support from equipment maintenance and technical training to upgrades, enhancing troop readiness and self- sustainability.</p>
+                <p>2. Civil Explosives and Engineering Services</p>
+                <p>Providing professional explosives products and comprehensive technical support for mineral exploration, infrastructure construction, and demolition projects.</p>
+                <p>- Product Supply: Supplying a full range of products including industrial explosives, electronic detonators, and blasting systems.</p>
+                <p>- Technical Support and Management: Introducing advanced blasting technologies and traceable management systems to ensure project safety and compliant operations.</p>
+                <p>- Plan Design and Guidance: Providing specialized blasting plan design and technical guidance to manage project risks and control operational hazards.</p>
+                <p>3. Mineral Resource Development and Operations</p>
+                <p>Based on the concept of sustainable development, committed to maximizing the value of mineral resources within Laos.</p>
+                <p>- Mineral Resource Development: Conducting environmentally friendly and compliant exploration and development of minerals such as gold, copper, and rare earth elements.</p>
+                <p>- Capacity Building: Providing services to improve operational efficiency and skills training, and implementing cooperative projects that promote community development.</p>
+                <p>- Professional Platform Development: Establishing reliable channels for professional resources and strengthening core regional mineral development capabilities.</p>
+                <p>4. Specialized Defense Logistics and Cross- Border Transportation</p>
+                <p>- Establishing a Compliant Logistics System: Building an efficient, compliant cargo transportation system with the global capability to handle high-risk defense material shipments.</p>
+                <p>- Security Assurance and Global Network: Ensuring secure and direct delivery of equipment to clients and establishing a global support network for complex projects.</p>
+                <p>Core Strengths</p>
+                <p>- Profound Regional Insight: The core team possesses extensive years of experience in the Lao and Southeast Asian markets, with a deep understanding of local policies and cultural requirements.</p>
+                <p>- Integrated Service Capability: Capable of providing one-stop integrated solutions from R&D and production, system integration, to logistics, transportation, and after-sales support.</p>
+                <p>- Compliance and Sustainable Development: Strictly adheres to international defense trade regulations and regional laws, and is dedicated to implementing the UN Sustainable Development Goals.</p>
+                <p>Future Vision</p>
+                <p>GTI will continue to expand into ASEAN and global markets, solidifying its competitive edge in the fields of defense equipment, simulation technology, and mineral resource development. Through continuous technological upgrading, regional cooperation, and talent development, GTI aims to become a significant force in promoting Laos's industrial modernization and regional economic cooperation, striving to build a model</p>
+                <p> technology enterprise rooted locally with a global reach.</p>
+                <p>Contact Information</p>
+                <p>Address: Nongpeupeu Village, Sisattanak District, Vientiane, Lao People's Democratic Republic</p>
+                <p>Phone: +856 20 9247 903</p>
+                <p>Email: globaltechnologygroup@yahoo.com</p>
+                <p>Global Technology Import- Export Group Co., Ltd. — Connecting the World with Technology, Building the Future with Responsibility.</p>
+                <p style="margin-top:1.5rem; border-top:1px solid #ccc; padding-top:1rem;">总理府 总理府 总理府 总理府 总理府 总理府 总理府 总理府</p>
+                <p>现任国防部长康梁总理府办理人总理府办理人总理府办理人总理府办理人总理府办理人总理府办理</p>
+                <p>占沙蒙·占雅拉</p>
+                <p>老挝副总理</p>
+                <p>占沙蒙·占雅拉（Chansamone Chanyalath），男，老挝政治家。现任老挝人民革命党中央政治局委员、老挝副总理。[3]</p>
+                <p>中文名外文名性别国籍 占沙蒙·占雅拉Chansamone Chanyalath男老挝</p>
+                <p>沙伦赛·贡马西</p>
+                <p>老挝人民民主共和国常务副总理</p>
+                <p>沙伦塞·贡马西（外文名：saleumxayKommasith），英文名：SaleumxayKommasith），男，1968年10月31日出生于老挝华潘省[8]。莫斯科国际关系学目录国际关系硕士、澳大利亚墨尔本莫纳什大学国际研究与发展硕士[30]。老挝人民革命党籍。现任老挝人民民主共和国常务副总理[1][32]。</p>
+                <p>合作媒体峰会</p>
+                <p>潘坎·维帕万</p>
+                <p>老挝政府原总理</p>
+                <p>潘坎·维帕万（Phankham Viphavanh），男，出生于1951年，曾任老挝政府总理。[4]10] 中文名 潘坎·维帕万  外文名 Phankham Viphavanh  国籍 老挝  出生日期 1951年</p>
+            </div>
+        </section>
+
+        <!-- 产品分类展示 —— 每个卡片均配有真实武器图片 (彩色照片) -->
+        <h2 id="intro-gti" class="category-title">⚙️ GTI 弹药 · 药筒 · 部件</h2>
+        <div class="product-grid">
+            <!-- 155mm 炮弹壳体 -->
+            <div class="product-card">
+                <div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/155mm_HE_projectile.jpg" alt="155mm HE projectile" loading="lazy"></div>
+                <div class="product-content">
+                    <div class="product-name">高膛压炮弹壳体 (155mm)</div>
+                    <div class="product-desc">采用先进制造工艺，高强度、高精度。现有120/122/130/152/155等规格。</div>
+                    <div class="product-params"><p><strong>型号</strong> 155mm (带铜带/无漆)</p><p><strong>底价</strong> 140 USD / 119 USD</p><p><strong>外报价</strong> 155 USD / 125 USD</p></div>
+                </div>
+            </div>
+            <!-- 铜药筒 -->
+            <div class="product-card">
+                <div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Shell_casing_76mm_%284521173176%29.jpg" alt="artillery shell casing" loading="lazy"></div>
+                <div class="product-content">
+                    <div class="product-name">grenade case brass shell</div>
+                    <div class="product-desc">可生产多种规格铜壳，供应链完善，可升级产线。</div>
+                    <div class="product-params"><p><strong>规格</strong> 62,80,120,122,130,152,155</p></div>
+                </div>
+            </div>
+            <!-- 火箭弹部件 -->
+            <div class="product-card">
+                <div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/6/62/GMLRS_rocket_%2844042350101%29.jpg" alt="rocket motor section" loading="lazy"></div>
+                <div class="product-content">
+                    <div class="product-name">火箭弹核心部件 / 全套尾翼</div>
+                    <div class="product-desc">某型号PGK组装(不含电机) / 一套六片尾翼组件</div>
+                    <div class="product-params"><p><strong>PGKA</strong> 630-640 USD</p><p><strong>尾翼组</strong> 310-330 USD</p></div>
+                </div>
+            </div>
+            <!-- 引信 -->
+            <div class="product-card">
+                <div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Fuze_M739_%2825821272723%29.jpg" alt="artillery fuze" loading="lazy"></div>
+                <div class="product-content">
+                    <div class="product-name">机械/机电引信</div>
+                    <div class="product-desc">触发、近炸、延时等多种选择，适配各类炮弹。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手枪 -->
+        <h2 id="pistols" class="category-title">🔫 手枪 · 冲锋手枪</h2>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/7/76/Pistolet_M9_%28version_civile%29.jpg" alt="M9 pistol" loading="lazy"></div><div class="product-content"><div class="product-name">NP29 9mm手枪</div><div class="product-params"><p><strong>口径</strong> 9mm</p><p><strong>弹匣</strong> 13发</p><p><strong>重量</strong> ≤830g</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/P228_%28modified%29.jpg" alt="P228 pistol" loading="lazy"></div><div class="product-content"><div class="product-name">NP34 9mm手枪</div><div class="product-params"><p><strong>单动</strong> 20-30N / 双动60-75N</p><p><strong>寿命</strong> >10000发</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Kahr_P380.jpg" alt="compact pistol" loading="lazy"></div><div class="product-content"><div class="product-name">CS/LP5 9mm微型手枪</div><div class="product-params"><p><strong>初速</strong> 320m/s</p><p><strong>有效射程</strong> 50m</p><p><strong>7发</strong></p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/QSZ-92-9.jpg" alt="QSZ-92" loading="lazy"></div><div class="product-content"><div class="product-name">QSZ92 5.8mm</div><div class="product-params"><p><strong>初速</strong> 480m/s</p><p><strong>20发</strong></p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Glock_17_%288189543601%29.jpg" alt="Glock" loading="lazy"></div><div class="product-content"><div class="product-name">NP58 .40in</div><div class="product-params"><p><strong>枪管</strong> 112mm / 11+1发</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/M1911A1_%288057280782%29.jpg" alt="M1911" loading="lazy"></div><div class="product-content"><div class="product-name">NP44 .45in (M1911)</div><div class="product-params"><p><strong>初速</strong> 270m/s / 14发</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/1/18/CZ_85_Pistol.jpg" alt="CZ85" loading="lazy"></div><div class="product-content"><div class="product-name">NZ85B 9mm (TZ75)</div><div class="product-params"><p><strong>350m/s</strong> / 15发</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/SIG_Sauer_P226.jpg" alt="P226" loading="lazy"></div><div class="product-content"><div class="product-name">NP2000 9mm</div><div class="product-params"><p><strong>单动/双动</strong> / 15发 / R50≤2.3cm</p></div></div></div>
+        </div>
+
+        <!-- 步枪·狙击·机枪 -->
+        <h2 class="category-title">🏹 步枪 · 狙击 · 机枪</h2>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/M4_Carbine_ACOG.jpg" alt="M4 carbine" loading="lazy"></div><div class="product-content"><div class="product-name">NQZ 03A 5.56mm自动步枪</div><div class="product-params"><p>全长760mm / 3.5kg / 30发</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/M4_Carbine_w_M203.jpg" alt="short rifle" loading="lazy"></div><div class="product-content"><div class="product-name">NQZ 03B 短自动步枪</div><div class="product-params"><p>620mm / 3.25kg / 有效300m</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/M82_USMC.jpg" alt="M82 sniper" loading="lazy"></div><div class="product-content"><div class="product-name">M99 12.7mm狙击步枪</div><div class="product-params"><p>半自动 / 5发 / 精度600m D≤40cm</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Accuracy_International_AXMC_.338_Lapua_Magnum_%2842691410194%29.jpg" alt="AXMC" loading="lazy"></div><div class="product-content"><div class="product-name">NSG-145 14.5mm反器材</div><div class="product-params"><p>有效射程5000m / 栓动</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Barrett_M82A1_%287153054489%29.jpg" alt="Barrett" loading="lazy"></div><div class="product-content"><div class="product-name">LR2 12.7mm</div><div class="product-params"><p>栓动 / 5发 / 1200m / 100m R50≤5cm</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/5/52/M249_FN_MINIMI_DA-SC-85-11554.jpg" alt="M249 SAW" loading="lazy"></div><div class="product-content"><div class="product-name">CS/LM8 5.56mm班用机枪</div><div class="product-params"><p>7.1kg / 750-1000rds/min</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/QBB-95_%284307120157%29.jpg" alt="QBB95" loading="lazy"></div><div class="product-content"><div class="product-name">QJB97 5.56mm</div><div class="product-params"><p>4.4kg / 80发鼓 / 600-750rpm</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/d/db/PKM_machine_gun_02.jpg" alt="PKM" loading="lazy"></div><div class="product-content"><div class="product-name">80式 7.62mm多用途机枪</div><div class="product-params"><p>1000m / 12.6kg / PKMS</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/7/75/QJZ89_%284299904595%29.jpg" alt="QJZ89" loading="lazy"></div><div class="product-content"><div class="product-name">QJZ89 12.7mm重机枪</div><div class="product-params"><p>地面1500m / 空中1000m / 27.3kg</p></div></div></div>
+        </div>
+
+        <!-- 榴弹发射器/迫击炮 -->
+        <h2 class="category-title">💣 榴弹发射器 · 迫击炮</h2>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/3/36/M203_%288155149945%29.jpg" alt="M203" loading="lazy"></div><div class="product-content"><div class="product-name">LG2 40mm下挂榴弹</div><div class="product-params"><p>40x46mm / 单发 / 射程430m</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Mk19_%288147249322%29.jpg" alt="Mk19" loading="lazy"></div><div class="product-content"><div class="product-name">LG3 40mm自动榴弹</div><div class="product-params"><p>自动 / 射程400m</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d8/81mm_Mortar_M29.jpg" alt="81mm mortar" loading="lazy"></div><div class="product-content"><div class="product-name">W91 81mm迫击炮</div><div class="product-params"><p>81mm / 步兵支援</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a8/120mm_mortar_M120.jpg" alt="120mm mortar" loading="lazy"></div><div class="product-content"><div class="product-name">W86 120mm迫击炮</div><div class="product-params"><p>120mm / 重型</p></div></div></div>
+        </div>
+
+        <!-- 导弹/火箭/无人机等 -->
+        <h2 class="category-title">🚀 导弹 · 火箭 · 精确制导</h2>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/3/38/FIM-92_Stinger_%288057032647%29.jpg" alt="Stinger" loading="lazy"></div><div class="product-content"><div class="product-name">FN-6/FN-16 便携式防空导弹</div><div class="product-params"><p>红外制导 / 全向攻击 / 反诱饵</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/4/48/HJ-8_%284288578687%29.jpg" alt="HJ-8" loading="lazy"></div><div class="product-content"><div class="product-name">红箭-8/9/12 反坦克导弹</div><div class="product-params"><p>HJ-12 红外成像 / 攻顶 / 1100mm RHA</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Storm_Shadow_missile_%284282286343%29.jpg" alt="cruise missile" loading="lazy"></div><div class="product-content"><div class="product-name">天剑巡航导弹</div><div class="product-params"><p>人-回路 / 隐身 / 分米级精度</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Switchblade_300_%28cropped%29.jpg" alt="loitering munition" loading="lazy"></div><div class="product-content"><div class="product-name">ZT-05 巡飞弹</div><div class="product-params"><p>单兵携带 / 10km/30km半径 / 1m CEP</p></div></div></div>
+        </div>
+
+        <!-- 无人机 -->
+        <h2 id="uavs" class="category-title">✈️ 无人机 · 巡飞器</h2>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/General_Atomics_MQ-1_Predator_USAF.jpg" alt="Predator" loading="lazy"></div><div class="product-content"><div class="product-name">彩虹 CH-4/5</div><div class="product-params"><p>CH-5 航时60h / 载重1000kg / 16枚导弹</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Wing_Loong_I.jpg" alt="Wing Loong" loading="lazy"></div><div class="product-content"><div class="product-name">翼龙 I/II</div><div class="product-params"><p>侦察打击一体化 / 4000km / 20h+</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Heron_UAV_in_flight_2_%28cropped%29.jpg" alt="UAV" loading="lazy"></div><div class="product-content"><div class="product-name">Skybow ISR打击无人机</div><div class="product-params"><p>垂直起降 / 50km数据链 / 3.5kg弹药</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/GBU-39_%28SDB%29.jpg" alt="SDB" loading="lazy"></div><div class="product-content"><div class="product-name">天箭精确制导炸弹</div><div class="product-params"><p>3.3kg / CEP≤1m / 射程1000m</p></div></div></div>
+        </div>
+
+        <!-- 装甲车辆 (原EIFDS车辆, 分类名称已去品牌) -->
+        <h2 id="armored-veh" class="category-title">🛡️ 装甲车辆 · 防务平台</h2>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/9/97/Jeep_Wrangler_%28J8%29_of_the_Iraqi_Army.jpg" alt="J8 Jeep" loading="lazy"></div><div class="product-content"><div class="product-name">EIFDS J8 军用吉普</div><div class="product-params"><p>2.8L涡轮柴油 / 107mm迫击炮载 / 防护BR6</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/6/68/T-55_side_view.jpg" alt="T-55" loading="lazy"></div><div class="product-content"><div class="product-name">T-55 现代化升级</div><div class="product-params"><p>125mm滑膛炮 / 840hp / 反应装甲 / 自动装弹机</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/AMPV_%284213722820%29.jpg" alt="AMPV" loading="lazy"></div><div class="product-content"><div class="product-name">AMPV BR6 多任务车</div><div class="product-params"><p>模块化后舱 / 运兵/救护/120mm迫击炮</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Toyota_Land_Cruiser_70_series_APC.jpg" alt="Toyota APC" loading="lazy"></div><div class="product-content"><div class="product-name">Rhino Guard GXR 反无人机/RPG</div><div class="product-params"><p>4+4 座位 / 12.7mm机枪 / 防无人机网</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Toyota_Land_Cruiser_79_%284331629689%29.jpg" alt="LC79" loading="lazy"></div><div class="product-content"><div class="product-name">MOON PT6 APC</div><div class="product-params"><p>丰田79底盘 / 2+6 / 7.62mm PKT机枪塔</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/8/85/Buffalo_MRAP_%28cropped%29.jpg" alt="Buffalo MRAP" loading="lazy"></div><div class="product-content"><div class="product-name">Buffalo MaxPro-4 MRAP</div><div class="product-params"><p>BR7+ / 30mm机炮 / 标枪 / 反IED臂</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Toyota_Land_Cruiser_300_%282021%29_IMG_04.jpg" alt="LC300" loading="lazy"></div><div class="product-content"><div class="product-name">TLC 300 装甲轿车</div><div class="product-params"><p>BR6软皮 / 防7.62x51 / 加强悬挂</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Chevrolet_Suburban_%28cropped%29.jpg" alt="Suburban" loading="lazy"></div><div class="product-content"><div class="product-name">雪佛兰Suburban BR7</div><div class="product-params"><p>6.6L Duramax / VPAM VR9 / 防爆</p></div></div></div>
+        </div>
+
+        <!-- 舟艇·防弹衣·雷达 -->
+        <h2 id="boats" class="category-title">🚤 舟艇 · 防弹衣 · 雷达</h2>
+        <div class="product-grid">
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/US_Navy_040730-N-6439W-001_A_Rigid_Hull_Inflatable_Boat_%28RHIB%29.jpg" alt="RHIB" loading="lazy"></div><div class="product-content"><div class="product-name">6.5m RHIB 执法艇</div><div class="product-params"><p>玻璃钢/铝合金可选 / 225L燃油 / 3武器站</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Aluminum_Military_Boat.jpg" alt="Aluminum boat" loading="lazy"></div><div class="product-content"><div class="product-name">D-Tube 铝合金艇 (6.5~13m)</div><div class="product-params"><p>最高55节 / 载员6-18人 / 军用升级</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Bulletproof_vest_plate.jpg" alt="armor plate" loading="lazy"></div><div class="product-content"><div class="product-name">EIFDS 防弹衣/插板</div><div class="product-params"><p>NIJ IV级 / 单曲面 / 3kg / 10年质保</p></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="https://upload.wikimedia.org/wikipedia/commons/7/70/AN-TPS-43_radar.jpg" alt="radar" loading="lazy"></div><div class="product-content"><div class="product-name">JH-16 远程监视雷达</div><div class="product-params"><p>S波段 / 450km / 方位0-360°</p></div></div></div>
+        </div>
+
+        <!-- 报价表 -->
+        <h2 class="category-title">💰 参考报价 (部分)</h2>
+        <table class="price-table">
+            <tr><th>产品</th><th>型号</th><th>状态</th><th>底价(USD)</th></tr>
+            <tr><td>155mm 药筒</td><td>带铜带/无漆</td><td>成品</td><td>140 / 119</td></tr>
+            <tr><td>122mm 弹体</td><td>无铜带无漆</td><td>成品</td><td>98</td></tr>
+            <tr><td>PGK 组件</td><td>某型号</td><td>组装件</td><td>630</td></tr>
+            <tr><td>尾翼组件</td><td>某型号(6片)</td><td>组装</td><td>310</td></tr>
+            <tr><td>装甲丰田LC79</td><td>2+6 BR6</td><td>现货</td><td>询价</td></tr>
+        </table>
+        <div class="footnote">*最终价格依订单量/配置确定，以上为参考建议零售价。</div>
+
+        <!-- 联系区块，短链接示例可印名片 -->
+        <div class="contact-block" id="contact">
+            <h3 style="font-weight:400; font-size:1.8rem;">🌐 全球科技集团 · GTI</h3>
+            <p style="margin:1rem 0;">📞 +856 20 9247 903 ｜ ✉️ globaltechnologygroup@yahoo.com</p>
+            <p style="word-break:break-all; background:#222; padding:0.8rem; border-radius:60px; font-family:monospace;">https://gti.defense/catalog  (短链接示例 · 长期有效)</p>
+            <p style="margin-top:2rem; font-size:0.9rem;">老挝万象市西萨达纳县农佩佩村 | 欧洲标准 · 全球交付</p>
+        </div>
+
+        <!-- 脚注 -->
+        <div style="text-align:center; padding:2rem 0; color:#86868b; border-top:1px solid #e9e9ed;">
+            © GLOBAL TECHNOLOGY IMPORT-EXPORT GROUP CO., LTD  |  产品目录版本 2025.03  |  图片仅为示意，实际产品以合同为准
+        </div>
+    </div>
+</body>
+</html>
